@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>LootVerse</title>
+  <style>
+    :root{--ink:#17203a;--panel:rgba(255,255,255,.94);--blue:#6657e8;--pink:#ff5b8f;--gold:#ffc83d}
+    *{box-sizing:border-box} html,body{width:100%;height:100%;margin:0;overflow:hidden;font-family:Trebuchet MS,Arial,sans-serif;color:var(--ink)}
+    body{background:linear-gradient(135deg,#9ce9ff 0%,#d8d4ff 52%,#ffd6e8 100%)}
+    #world{position:fixed;inset:0;overflow:hidden}
+    #world:before{content:"";position:absolute;left:-10%;right:-10%;bottom:-14%;height:68%;background:radial-gradient(ellipse at 50% 100%,#bff3aa 0 20%,transparent 20.5%),linear-gradient(160deg,#b4ed92,#70ce91);border-radius:50% 50% 0 0;transform:perspective(600px) rotateX(58deg);transform-origin:bottom}
+    .cloud{position:absolute;width:150px;height:42px;border-radius:30px;background:rgba(255,255,255,.78);filter:drop-shadow(0 8px 5px rgba(95,130,190,.08)}.cloud:before,.cloud:after{content:"";position:absolute;border-radius:50%;background:inherit}.cloud:before{width:62px;height:62px;left:24px;bottom:10px}.cloud:after{width:78px;height:78px;left:68px;bottom:4px}.c1{left:8%;top:17%;transform:scale(.8)}.c2{right:13%;top:10%;transform:scale(.55)}
+    .island{position:absolute;width:460px;height:300px;left:50%;bottom:18%;transform:translateX(-50%);perspective:700px}
+    .platform{position:absolute;width:420px;height:290px;left:20px;top:20px;border-radius:50%;background:linear-gradient(145deg,#ffe4a3,#ffd071);border:12px solid #fff2c7;box-shadow:0 28px 0 #be8d55,0 38px 35px rgba(88,88,140,.22);transform:rotateX(58deg)}
+    .platform:after{content:"";position:absolute;inset:46px;border:3px dashed rgba(191,128,68,.24);border-radius:50%}
+    .tower{position:absolute;bottom:66px;left:50%;width:180px;height:230px;transform:translateX(-50%)}
+    .pedestal{position:absolute;bottom:0;left:20px;width:140px;height:78px;background:linear-gradient(90deg,#9f63ee,#7050d5);border-radius:18px 18px 12px 12px;box-shadow:0 16px 0 #533da3,0 22px 20px rgba(75,58,150,.22);border:5px solid #b99cf2}
+    .box{position:absolute;left:31px;bottom:83px;width:118px;height:118px;border-radius:20px;background:linear-gradient(135deg,#ff8c73,#e64f82);border:7px solid #ffe7eb;box-shadow:0 14px 18px rgba(114,68,130,.25);transform-origin:bottom;animation:float 2.4s ease-in-out infinite}.box:before{content:"";position:absolute;width:24px;height:118px;left:40px;top:-7px;background:#fff1a4}.box:after{content:"";position:absolute;width:118px;height:22px;left:-7px;top:25px;background:#fff1a4;border-radius:4px}@keyframes float{50%{transform:translateY(-10px) rotate(-2deg)}}
+    .spark{position:absolute;width:10px;height:10px;background:#fff;border-radius:50%;box-shadow:0 0 12px #fff;animation:blink 1.7s infinite}@keyframes popBox{20%{transform:scale(.9) rotate(-8deg)}45%{transform:scale(1.12) rotate(8deg)}70%{transform:scale(.88) rotate(-4deg)}100%{transform:scale(1) rotate(0)}}.s1{left:7%;top:38%}.s2{left:78%;top:42%;animation-delay:.5s}.s3{left:28%;top:20%;animation-delay:.9s}@keyframes blink{50%{transform:scale(.3);opacity:.3}}
+    .topbar{position:absolute;top:20px;left:20px;right:20px;height:62px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}.brand{height:58px;padding:8px 18px;border-radius:18px;background:rgba(255,255,255,.9);box-shadow:0 8px 20px rgba(92,85,150,.12);display:flex;align-items:center;gap:10px;font-weight:900;font-size:23px}.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#ff7f72,#ffcb57);display:grid;place-items:center;color:white;font-size:24px}.stats{display:flex;gap:10px}.stat{height:48px;min-width:150px;border-radius:16px;background:rgba(255,255,255,.94);box-shadow:0 8px 20px rgba(92,85,150,.12);display:flex;align-items:center;justify-content:center;gap:9px;font-weight:900;pointer-events:auto}.coin{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#ffe56b,#ffad24);border:4px solid #fff7b7;color:#b07920;font-size:14px;display:grid;place-items:center}.gem{width:26px;height:26px;background:#75e1eb;transform:rotate(45deg);border-radius:5px;border:4px solid #c9fbff;margin-right:4px}
+    .side{position:absolute;left:22px;bottom:20px;display:flex;flex-direction:column;gap:10px}.round-btn,.action{border:0;color:white;font-weight:900;cursor:pointer;box-shadow:0 7px 0 rgba(74,54,132,.18),0 10px 20px rgba(75,75,140,.12);transition:.15s}.round-btn{width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,#7883f4,#5d51d5);font-size:25px}.round-btn:active,.action:active{transform:translateY(5px);box-shadow:0 2px 0 rgba(74,54,132,.18)}
+    .open-panel{position:absolute;right:22px;bottom:24px;width:250px;background:var(--panel);border-radius:24px;padding:14px;box-shadow:0 15px 35px rgba(88,84,150,.16);text-align:center}.open-panel h3{margin:2px 0 10px;font-size:18px}.action{width:100%;height:58px;border-radius:17px;background:linear-gradient(135deg,#ffb12d,#ff7a55);font-size:19px}.action.purple{background:linear-gradient(135deg,#7e71ef,#584acb)}
+    .modal{position:absolute;inset:0;background:rgba(43,45,91,.38);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:20}.modal.show{display:flex}.card{width:min(520px,calc(100% - 30px));max-height:calc(100% - 30px);overflow:auto;background:#fff;border-radius:28px;padding:20px;text-align:center;box-shadow:0 30px 70px rgba(43,45,91,.28)}.card h2{margin:4px 0}.close{float:right;border:0;background:#eeeaf9;width:38px;height:38px;border-radius:12px;font-size:20px;font-weight:900;cursor:pointer}.loot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.loot-item{height:130px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#f6f4ff,#eae6fb);border:3px solid #ddd7f4}.loot-item .pet{font-size:54px}.rarity{font-size:12px;font-weight:900;text-transform:uppercase}.common{color:#75809b}.rare{color:#45a6e8}.epic{color:#9a61df}.legendary{color:#f1a72a}
+    #reward{position:relative;width:100%;height:220px;display:grid;place-items:center}.reward-glow{position:absolute;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,#fff 0 8%,#ffe174 9% 20%,rgba(255,208,70,.25) 21% 60%,transparent 61%);animation:pulse 1s infinite}@keyframes pulse{50%{transform:scale(1.12)}}#rewardPet{position:relative;font-size:120px;filter:drop-shadow(0 16px 12px rgba(91,75,130,.2));animation:pop .55s cubic-bezier(.2,1.7,.5,1)}@keyframes pop{from{transform:scale(.1) rotate(-20deg)}to{transform:scale(1)}}
+    #toast{position:absolute;left:50%;top:94px;transform:translate(-50%,-20px);background:#17203a;color:white;padding:12px 18px;border-radius:14px;font-weight:900;opacity:0;transition:.25s;z-index:30}#toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:700px){.topbar{top:8px;left:8px;right:8px}.brand{width:52px;padding:7px}.brand span:last-child{display:none}.brand-mark{width:38px}.stat{min-width:72px;width:auto;height:44px;padding:0 8px}.stat span:last-child{font-size:14px}.gem{width:22px;height:22px}.island{transform:translateX(-50%) scale(.78);bottom:15%}.open-panel{width:210px;right:10px;bottom:10px}.side{left:10px;bottom:10px}.round-btn{width:52px;height:52px}.loot-grid{grid-template-columns:repeat(2,1fr)}}
+  </style>
+</head>
+<body>
+<div id="world"><div class="cloud c1"></div><div class="cloud c2"></div><i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i>
+  <header class="topbar"><div class="brand"><div class="brand-mark">◆</div><span>LootVerse</span></div><div class="stats"><div class="stat"><div class="coin">$</div><span id="coins">1,250</span></div><div class="stat"><div class="gem"></div><span id="gems">42</span></div></div></header>
+  <main class="island"><div class="platform"></div><div class="tower"><div class="box" id="mainBox"></div><div class="pedestal"></div></div></main>
+  <nav class="side"><button class="round-btn" id="inventoryBtn" title="Inventar">🎒</button><button class="round-btn" id="shopBtn" title="Shop">🛒</button></nav>
+  <section class="open-panel"><h3 id="boxName">Himmels-Box</h3><button class="action" id="openBtn">Box öffnen · 150 <span style="color:#fff2a4">$</span></button></section>
+  <div id="toast"></div>
+  <div class="modal" id="inventoryModal"><div class="card"><button class="close">×</button><h2>Mein Inventar</h2><div id="inventory" class="loot-grid"></div></div></div>
+  <div class="modal" id="shopModal"><div class="card"><button class="close">×</button><h2>Boxen-Shop</h2><div class="loot-grid"><button class="loot-item action" data-cost="150" data-name="Himmels-Box"><span style="font-size:42px">📦</span><b>Himmels-Box</b><small>150 $</small></button><button class="loot-item action purple" data-cost="420" data-name="Cosmos-Box"><span style="font-size:42px">🚀</span><b>Cosmos-Box</b><small>420 $</small></button><button class="loot-item action" data-cost="800" data-name="Mythen-Box"><span style="font-size:42px">🐲</span><b>Mythen-Box</b><small>800 $</small></button></div></div></div>
+  <div class="modal" id="rewardModal"><div class="card"><button class="close">×</button><h2>Du hast gewonnen!</h2><div id="reward"><div class="reward-glow"></div><div id="rewardPet">🐱</div></div><h3 id="rewardName">Mystery Pet</h3><b id="rewardRarity" class="rarity legendary">Legendary</b><br><button class="action purple" id="keepBtn" style="margin-top:14px;width:220px">Ins Inventar</button></div></div>
+</div>
+<script>
+const pets=[
+ {n:'Zwergdrache',e:'🐲',r:'legendary',chance:3},{n:'Einhorn',e:'🦄',r:'legendary',chance:5},
+ {n:'Weltraumkatze',e:'😺',r:'epic',chance:12},{n:'Fuchsgeist',e:'🦊',r:'epic',chance:14},
+ {n:'Hase',e:'🐰',r:'rare',chance:28},{n:'Pinguin',e:'🐧',r:'rare',chance:30},
+ {n:'Hund',e:'🐶',r:'common',chance:42},{n:'Kätzchen',e:'🐱',r:'common',chance:45},
+ {n:'Frosch',e:'🐸',r:'common',chance:45}];
+let coins=1250,gems=42,boxCost=150,inventory=[];
+const $=s=>document.querySelector(s);
+function fmt(n){return n.toLocaleString('de-DE')}
+function update(){ $('#coins').textContent=fmt(coins);$('#gems').textContent=fmt(gems)}
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1800)}
+function show(id){$(id).classList.add('show')};function hideAll(){document.queryAll=document.querySelectorAll;document.querySelectorAll('.modal').forEach(m=>m.classList.remove('show'))}
+document.querySelectorAll('.close').forEach(b=>b.onclick=hideAll);
+$('#inventoryBtn').onclick=()=>{renderInventory();show('#inventoryModal')};$('#shopBtn').onclick=()=>show('#shopModal');
+document.querySelectorAll('.loot-item[data-cost]').forEach(b=>b.onclick=()=>{boxCost=+b.dataset.cost;$('#boxName').textContent=b.dataset.name;$('#openBtn').innerHTML=`Box öffnen · ${boxCost} <span style="color:#fff2a4">$</span>`;hideAll();toast(b.dataset.name+' gewählt')});
+function roll(){let x=Math.random()*100,s=0;for(const p of pets){s+=p.chance;if(x<=s)return p}return pets[0]}
+$('#openBtn').onclick=()=>{if(coins<boxCost){toast('Nicht genug Coins!');return}coins-=boxCost;update();const box=$('#mainBox');box.style.animation='none';void box.offsetWidth;box.style.animation='popBox .7s ease';setTimeout(()=>{hideAll();const p=roll();$('#rewardPet').textContent=p.e;$('#rewardName').textContent=p.n;const r=$('#rewardRarity');r.textContent=p.r;r.className='rarity '+p.r;$('#rewardModal').classList.add('show');$('#keepBtn').dataset.pet=JSON.stringify(p)},650)};
+$('#keepBtn').onclick=()=>{const p=JSON.parse($('#keepBtn').dataset.pet);inventory.push(p);hideAll();toast(p.n+' ins Inventar gelegt!');coins+=p.r==='legendary'?100:p.r==='epic'?40:p.r==='rare'?20:10;update()};
+function renderInventory(){const el=$('#inventory');el.innerHTML='';if(!inventory.length){el.innerHTML='<p style="grid-column:1/-1;color:#778;min-height:120px;padding:45px 0">Noch keine Tiere – öffne deine erste Box!</p>';return}inventory.forEach(p=>{const d=document.createElement('div');d.className='loot-item';d.innerHTML=`<div class="pet">${p.e}</div><b>${p.n}</b><small class="rarity ${p.r}">${p.r}</small>`;el.appendChild(d)})}
+update();
+</script>
+</body>
+</html>
